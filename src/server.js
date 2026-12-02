@@ -10,6 +10,7 @@ const { seed } = require('./seed');
 // Módulos de feature, na ordem das waves. Cada um exporta register(app).
 const FEATURES = [
   require('./auth'), // F01
+  require('./events'), // F02
 ];
 
 function createApp(opts = {}) {

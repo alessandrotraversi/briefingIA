@@ -19,6 +19,21 @@ const MIGRATIONS = [
      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
      created_at TEXT NOT NULL
    )`,
+  // F02 — eventos
+  `CREATE TABLE IF NOT EXISTS events (
+     id TEXT PRIMARY KEY,
+     organizer_id TEXT NOT NULL REFERENCES users(id),
+     name TEXT NOT NULL,
+     starts_at TEXT NOT NULL,
+     venue TEXT NOT NULL,
+     capacity INTEGER NOT NULL CHECK (capacity >= 1),
+     price_cents INTEGER NOT NULL CHECK (price_cents > 0),
+     status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','cancelled')),
+     created_at TEXT NOT NULL,
+     updated_at TEXT NOT NULL,
+     cancelled_at TEXT
+   )`,
+  `CREATE INDEX IF NOT EXISTS events_by_org ON events(organizer_id)`,
 ];
 
 function openDb(dbPath) {

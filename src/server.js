@@ -11,6 +11,7 @@ const { seed } = require('./seed');
 const FEATURES = [
   require('./auth'), // F01
   require('./events'), // F02
+  require('./tickets'), // F03
 ];
 
 function createApp(opts = {}) {

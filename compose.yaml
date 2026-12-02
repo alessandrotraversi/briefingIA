@@ -1,0 +1,23 @@
+name: catraca
+services:
+  app:
+    build: .
+    image: catraca-app:local
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+      PARTNER_API_KEY: catraca-parceiro-dev-key
+      # Gateway simulado é o padrão; GATEWAY_DELAY_SCALE não é definido aqui (atrasos reais do brief).
+    volumes:
+      - catraca-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 3s
+    stop_grace_period: 5s
+volumes:
+  catraca-data:

@@ -12,6 +12,7 @@ const FEATURES = [
   require('./auth'), // F01
   require('./events'), // F02
   require('./tickets'), // F03
+  require('./partner-api'), // F04
 ];
 
 function createApp(opts = {}) {

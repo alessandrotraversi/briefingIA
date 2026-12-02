@@ -101,12 +101,6 @@ function register(app) {
     redirect(res, dest, { 'Set-Cookie': createSession(db, u.id) });
   });
 
-  // Placeholder da área do organizador (F02 substitui pela lista de eventos).
-  router.get('/organizer', (req, res) => {
-    if (!requireOrganizer(req, res)) return;
-    html(res, 200, layout(req, 'Área do organizador', '<h1>Área do organizador</h1>'));
-  });
-
   // "Meus ingressos": a rota e o guard são da fundação; o conteúdo é provido por F03 (app.renderMyTickets).
   router.get('/my-tickets', (req, res) => {
     if (!requireParticipant(req, res)) return;

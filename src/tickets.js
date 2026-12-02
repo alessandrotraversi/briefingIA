@@ -127,8 +127,8 @@ function register(app) {
     redirect(res, `/my-tickets?new=${r.ticket.id}`);
   });
 
-  router.get('/my-tickets', (req, res) => {
-    if (!requireParticipant(req, res)) return;
+  // Conteúdo de "Meus ingressos" (rota e guard vêm de F01).
+  app.renderMyTickets = (req, res) => {
     const rows = db.prepare(`SELECT t.*, e.name AS event_name, e.starts_at FROM tickets t JOIN events e ON e.id = t.event_id
       WHERE t.user_id = ? ORDER BY t.created_at DESC, t.id`).all(req.user.id).map((t) => `<tr data-ticket="${esc(t.id)}">
 <td>${esc(t.event_name)}</td><td>${esc(dateBR(t.starts_at))}</td><td data-status="${esc(t.status)}">${esc(STATUS_LABELS[t.status])}</td>
@@ -136,7 +136,7 @@ function register(app) {
     html(res, 200, layout(req, 'Meus ingressos', `<h1>Meus ingressos</h1>
 ${req.query.get('new') ? '<p class="notice">Compra registrada. O status atualiza quando o pagamento responder — recarregue a página.</p>' : ''}
 ${rows ? `<table><thead><tr><th>Evento</th><th>Início</th><th>Status</th><th>Código</th><th>Valor</th><th>Check-in</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>Você ainda não comprou ingressos.</p>'}`));
-  });
+  };
 }
 
 module.exports = { register, seats, purchase, applyGatewayResult, getTicket, getTicketByCode };

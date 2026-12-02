@@ -15,6 +15,7 @@ const FEATURES = [
   require('./partner-api'), // F04
   require('./checkin'), // F05
   require('./cancel'), // F06
+  require('./panel'), // F07
 ];
 
 function createApp(opts = {}) {

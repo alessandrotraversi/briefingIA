@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-02T11:18:03Z",
+  "updatedAt": "2026-12-02T16:45:15Z",
   "waves": [
     {
       "wave": 1,
@@ -39,43 +39,58 @@
       "name": "Fundação",
       "wave": 1,
       "status": "done",
-      "latestReport": "docs/features/F01-fundacao/reports/eval-20261202-0007.md"
+      "latestReport": "docs/features/F01-fundacao/reports/eval-20261202-0007.md",
+      "verdict": "APROVADO",
+      "history": [
+        "docs/features/F01-fundacao/reports/eval-20261202-0004.md (REPROVADO)",
+        "docs/features/F01-fundacao/reports/eval-20261202-0007.md (APROVADO)"
+      ]
     },
     "F02": {
       "name": "Eventos",
       "wave": 2,
       "status": "done",
-      "latestReport": "docs/features/F02-eventos/reports/eval-20261202-0008.md"
+      "latestReport": "docs/features/F02-eventos/reports/eval-20261202-0008.md",
+      "verdict": "APROVADO"
     },
     "F03": {
       "name": "Compra e gateway",
       "wave": 3,
       "status": "done",
-      "latestReport": "docs/features/F03-compra/reports/eval-20261202-0011.md"
+      "latestReport": "docs/features/F03-compra/reports/eval-20261202-0011.md",
+      "verdict": "APROVADO"
     },
     "F04": {
       "name": "API de parceiros",
       "wave": 4,
-      "status": "in_progress",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F04-api-parceiros/reports/eval-20261202-1156.md",
+      "verdict": "APROVADO"
     },
     "F05": {
       "name": "Check-in",
       "wave": 4,
-      "status": "in_progress",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F05-checkin/reports/eval-20261202-1155.md",
+      "verdict": "APROVADO"
     },
     "F06": {
       "name": "Cancelamento",
       "wave": 4,
-      "status": "in_progress",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F06-cancelamento/reports/eval-20261202-1155.md",
+      "verdict": "APROVADO"
     },
     "F07": {
       "name": "Painel",
       "wave": 4,
-      "status": "in_progress",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F07-painel/reports/eval-20261202-1157.md",
+      "verdict": "APROVADO"
     }
+  },
+  "finalFlow": {
+    "command": "npm run flow",
+    "result": "FLUXO OK (passos 2-16) na main, via docker compose e nativo"
   }
 }

@@ -13,6 +13,7 @@ const FEATURES = [
   require('./events'), // F02
   require('./tickets'), // F03
   require('./partner-api'), // F04
+  require('./checkin'), // F05
 ];
 
 function createApp(opts = {}) {

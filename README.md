@@ -60,7 +60,16 @@ Cartões do gateway simulado: final `0001` aprova (2–5 s), `0002` recusa (2–
 
 ### PRs da wave paralela (wave 4)
 
-<!-- PRS_WAVE4 -->
+As quatro features da wave 4 foram implementadas **ao mesmo tempo por quatro agentes**, cada um na sua branch e `git worktree`, e integradas à `main` por PR (conflito em `src/server.js`, no registro das features, resolvido na integração):
+
+| PR | Feature | Branch |
+|---|---|---|
+| [#1](https://github.com/alessandrotraversi/briefingIA/pull/1) | F04 API de parceiros | `feat/F04-api-parceiros` |
+| [#2](https://github.com/alessandrotraversi/briefingIA/pull/2) | F05 Check-in | `feat/F05-checkin` |
+| [#3](https://github.com/alessandrotraversi/briefingIA/pull/3) | F06 Cancelamento | `feat/F06-cancelamento` |
+| [#4](https://github.com/alessandrotraversi/briefingIA/pull/4) | F07 Painel | `feat/F07-painel` |
+
+Prova de paralelismo: o primeiro commit de cada PR (11:18:58–11:18:59 UTC) é anterior ao último commit de todos os outros (11:19:51–11:20:07 UTC). Waves 1–3 foram sequenciais (uma branch por feature, merge após o relatório aprovado). Depois do merge da wave 4, cada feature foi reavaliada na `main` e o fluxo completo do avaliador (`npm run flow`) passou.
 
 ## Decisões
 

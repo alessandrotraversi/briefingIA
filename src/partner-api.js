@@ -15,7 +15,7 @@ function validKey(app, provided) {
   return crypto.timingSafeEqual(sha(provided), sha(app.config.partnerApiKey));
 }
 
-// Envolve um handler: 401 sem chave válida; erros inesperados viram JSON 500.
+// Envolve um handler: 401 sem chave válida, antes de qualquer outra validação.
 function guarded(app, handler) {
   return async (req, res) => {
     if (!validKey(app, req.headers['x-api-key'])) return json(res, 401, { error: 'unauthorized' });

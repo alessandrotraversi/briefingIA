@@ -41,7 +41,11 @@ test('F01 fundação', async (t) => {
     const dup = await new Client(s.base).post('/signup', { form: { name: 'Outra', email: 'ANA@example.com', password: 'segredo1' } });
     assert.equal(dup.status, 422);
     assert.match(dup.text, /E-mail já cadastrado/);
+    assert.equal((await c.get('/my-tickets')).status, 200);
     await c.post('/logout');
+    const mt = await c.get('/my-tickets');
+    assert.equal(mt.status, 302);
+    assert.match(mt.location, /^\/login/);
     const after = await c.get('/');
     assert.doesNotMatch(after.text, /Olá, Ana/);
     const relog = await c.post('/login', { form: { email: 'ana@example.com', password: 'segredo1' } });

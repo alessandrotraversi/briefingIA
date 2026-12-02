@@ -107,6 +107,13 @@ function register(app) {
     html(res, 200, layout(req, 'Área do organizador', '<h1>Área do organizador</h1>'));
   });
 
+  // "Meus ingressos": a rota e o guard são da fundação; o conteúdo é provido por F03 (app.renderMyTickets).
+  router.get('/my-tickets', (req, res) => {
+    if (!requireParticipant(req, res)) return;
+    if (app.renderMyTickets) return app.renderMyTickets(req, res);
+    html(res, 200, layout(req, 'Meus ingressos', '<h1>Meus ingressos</h1><p>Você ainda não comprou ingressos.</p>'));
+  });
+
   router.post('/logout', (req, res) => {
     if (req.cookies.sid) db.prepare('DELETE FROM sessions WHERE id = ?').run(req.cookies.sid);
     redirect(res, '/', { 'Set-Cookie': 'sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' });
